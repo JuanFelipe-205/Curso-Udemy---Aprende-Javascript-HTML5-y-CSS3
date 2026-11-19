@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+    <meta charset='utf-8'>
+    <meta name='viewport' content='width=device-width, initial-scale=1'>
+    <title>Eventos | OnLoad OnClick</title>
+    <link rel='stylesheet' href='main.css'>
+    
+    <script>
+        window.onload = function() {
+            window.alert("Bienvenido a la pagina");
+            document.getElementById("color").onclick = function(){
+                var bodyArrays = document.getElementsByTagName("body");
+                bodyArrays[0].setAttribute("class", "azul");
+            }
+
+        }
+    </script>
+    <style>
+        .azul{
+            background-color: blue;
+        }
+    </style>
+</head>
+<body>
+    <button id = "color">¡ Click aca !</button>
+</body>
+</html>

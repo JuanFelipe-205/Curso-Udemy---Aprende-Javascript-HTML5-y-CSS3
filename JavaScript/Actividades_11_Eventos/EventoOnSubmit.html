@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+    <meta charset='utf-8'>
+    <meta name='viewport' content='width=device-width, initial-scale=1'>
+    <title>Evento | OnSubmit</title>
+    <link rel='stylesheet' href='main.css'>
+    <script>
+        var clave1, clave2, formulario;
+        window.onload = function(){
+            formulario = document.getElementById("formulario");
+            clave1 = document.getElementById("clave1");
+            clave2 = document.getElementById("clave2");
+
+            formulario.onsubmit = function(){
+                var valor1 = clave1.value;
+                var valor2 = clave2.value;
+
+                if(valor1 == "" || valor2 == ""){
+                    window.alert("La contraseña no puede estar vacia");
+                }else if(valor1 != valor2) {
+                    window.alert("Las contraseñas no son iguales");
+                }else{
+                    window.alert("Usuario creado con exito!");
+                }
+            }
+
+        }
+    </script>
+</head>
+<body>
+    <form id="formulario" name="formulario" method="post" action="">
+        <p>
+            <label for="clave1"> Clave</label>
+            <input type="password" name="clave1" id="clave1">
+        </p>
+        <p>
+            <label for="clave2"> Confirmar clave</label>
+            <input type="password" name="clave2" id="clave2">
+        </p>
+        <p>
+            <input type="submit" name="enviar" id="enviar">
+        </p>
+    </form>
+</body>
+</html>

@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+    <meta charset='utf-8'>
+    <meta name='viewport' content='width=device-width, initial-scale=1'>
+    <title>Evento | OnChange</title>
+    <link rel='stylesheet' href='main.css'>
+    <script>
+        window.onload = function(){
+            document.getElementById("color").onchange = function(e){
+                var color = this.value;
+                var myBody = document.getElementsByTagName("body");
+               
+                alert("El color escogido es: " + color);
+                myBody[0].setAttribute("class", color);
+            }
+        }
+    </script>
+    <style>
+        .red{background-color: red;}
+        .blue{background-color: blue;}
+        .green{background-color: green;}
+    </style>
+</head>
+<body>
+    <p>¿Que color es su favorito ?</p>
+    <select id="color">
+        <option value="red">Rojo</option>
+        <option value="blue">Azul</option>
+        <option value="green">Verde</option>
+    </select>
+</body>
+</html>

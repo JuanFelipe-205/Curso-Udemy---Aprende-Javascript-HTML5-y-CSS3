@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+    <meta charset='utf-8'>
+    <meta name='viewport' content='width=device-width, initial-scale=1'>
+    <title>Galaria movible</title>
+    <link rel='stylesheet' href='main.css'>
+    <script>
+        let idGaleria = null;
+        let foto = 1;
+        let numFotos = 6;
+
+        window.onload = () => {
+            idGaleria = setInterval(cambiarFoto, 2500);
+        }
+
+        const cambiarFoto = () => {
+            foto = Math.floor(Math.random() * numFotos);
+            if(foto > 6){
+                foto = 1;
+            }
+            document.images["foto"].src = `Imagenes/fondo${foto}.jpg`;
+        }
+
+    </script>
+    <style>
+        body{
+            width: 800px;
+            text-align: center;
+            margin: 0 auto;
+        }
+    </style>
+</head>
+<body>
+    <h1>Las mejores imagenes</h1>
+    <img src="Imagenes/fondo1.jpg" id="foto" width="600">
+</body>
+</html>

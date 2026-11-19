@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+    <meta charset='utf-8'>
+    <meta name='viewport' content='width=device-width, initial-scale=1'>
+    <title>Eventos | OnSelect</title>
+    <link rel='stylesheet' href='main.css'>
+    <script>
+        var cajas, myBody;
+        window.onload = function(){
+            cajas = document.getElementsByTagName("input");
+            myBody = document.getElementsByTagName("body");
+
+            cajas[0].onselect = function() {
+                myBody[0].setAttribute("class", "rojo");
+            }
+
+            cajas[1].onselect = function() {
+                myBody[0].setAttribute("class", "azul");
+            }
+
+            cajas[2].onselect = function() {
+                myBody[0].setAttribute("class", "verde");
+            }
+
+            cajas[3].onselect = function() {
+                myBody[0].setAttribute("class", "amarrillo");
+            }
+
+        }
+    </script>
+    <style>
+        .rojo{
+            background: red;
+        }
+        .azul{
+            background: blue;
+        }
+        .verde{
+            background: green;
+        }
+        .amarrillo{
+            background: yellow;
+        }
+    </style>
+</head>
+<body>
+    <p><input type="text" id = "rojo" value="rojo"></p>
+    <p><input type="text" id = "azul" value="azul"></p>
+    <p><input type="text" id = "verde" value="verde"></p>
+    <p><input type="text" id = "amarrillo" value="amarrillo"></p>
+</body>
+</html>

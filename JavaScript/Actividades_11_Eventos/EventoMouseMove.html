@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+    <meta charset='utf-8'>
+    <meta name='viewport' content='width=device-width, initial-scale=1'>
+    <title>Evento | MouseMove</title>
+    <link rel='stylesheet' href='main.css'>
+    <script>
+        window.onload = function(){
+            document.getElementById("cuadro").onmousemove = function(e){
+                var x = e.clientX;
+                var y = e.clientY;
+                var mensaje = "Cordenadas X: " +x+ " Y:" +y;
+                document.getElementById("salida").innerHTML = mensaje;
+            }
+
+            document.getElementById("cuadro").onmouseout = function(e){
+                document.getElementById("salida").innerHTML = "";
+            }
+        }
+    </script>
+    <style>
+        #cuadro{
+            width: 500px;
+            height: 500px;
+            border: 1px solid;
+        }
+        body{margin: 0;}
+    </style>
+</head>
+<body>
+    <div id="cuadro"></div>
+    <p id="salida"></p>
+</body>
+</html>

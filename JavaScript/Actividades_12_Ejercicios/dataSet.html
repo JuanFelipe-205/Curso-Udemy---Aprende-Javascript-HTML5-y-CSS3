@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+    <meta charset='utf-8'>
+    <meta name='viewport' content='width=device-width, initial-scale=1'>
+    <title>DataSet</title>
+    <link rel='stylesheet' href='main.css'>
+    <script>
+        window.onload = function(){
+            let producto = document.getElementById("producto");
+            let num = producto.dataset.num;
+            console.log(num);
+            console.log(producto.dataset.num, producto.dataset.col, producto.dataset.juan, producto.dataset.ref)
+        }
+    </script>
+</head>
+<body>
+    <article id="producto" data-num="1234" data-col="3" data-juan="Juan" data-ref="AES1234"></article>
+</body>
+</html>

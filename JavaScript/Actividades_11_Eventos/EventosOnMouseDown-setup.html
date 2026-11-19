@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+    <meta charset='utf-8'>
+    <meta name='viewport' content='width=device-width, initial-scale=1'>
+    <title>Eventos | OnMouseDown OnMouseSeUp</title>
+    <link rel='stylesheet' href='main.css'>
+    <script>
+        var gato, myBody;
+
+        window.onload = function() {
+            gato = document.getElementById("gato");
+            myBody = document.getElementsByTagName("body");
+
+            gato.onmousedown = function(){
+                myBody[0].setAttribute("class", "naranja");
+            }
+
+            gato.onmouseup = function(){
+                myBody[0].setAttribute("class", "blanco");
+            }
+        }
+    </script>
+    <style>
+        .naranja{background-color: orange;}
+        .blanco{background-color: white;}
+    </style>
+</head>
+<body>
+    <img src="imagenes/imagen01.jpg" id="gato">
+</body>
+</html>

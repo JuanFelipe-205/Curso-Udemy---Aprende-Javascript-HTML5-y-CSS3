@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+    <meta charset='utf-8'>
+    <meta name='viewport' content='width=device-width, initial-scale=1'>
+    <title>Numero magico</title>
+    <link rel='stylesheet' href='main.css'>
+    <script>
+        var intentos = 1;
+        var numero = Math.floor(Math.random()*100) + 1;
+        console.log("El numero magico: " + numero);
+
+        var mensaje = "El numero {} es {} al numero buscado <br>";
+        var mensajeFinal = "El numero magico es {} feclidades !!! <br>";
+
+        window.onload = function(){
+            document.getElementById("envia").onclick = function(){
+
+                miNumero = document.getElementById("numero").value;
+                if(numero < miNumero){
+                    document.getElementById("salida").innerHTML += mensaje.replace("{}", miNumero).replace("{}", "menor");
+
+                }else if(numero > miNumero){
+                    document.getElementById("salida").innerHTML += mensaje.replace("{}", miNumero).replace("{}", "mayor");
+
+                }else{
+                    document.getElementById("salida").innerHTML += mensajeFinal.replace("{}", miNumero);
+                    document.getElementById("envia").setAttribute("disabled", "disabled");
+                    return;
+                }
+
+                intentos++;
+                if(intentos > 6){
+                    document.getElementById("salida").innerHTML += "Lo sentimos no tuviste suerte, el numuero magico era: " + numero; 
+                    document.getElementById("envia").setAttribute("disabled", "disabled");
+                }
+
+                document.getElementById("numero").value = "";
+            }
+        }
+    </script>
+</head>
+<body>
+    <p>Encuentra el numero magico</p>
+    <p>Tienes 6 oportunidades</p>
+    <input type="text" id="numero">
+    <button id="envia">Envia</button>
+    <div id="salida"></div>
+</body>
+</html>

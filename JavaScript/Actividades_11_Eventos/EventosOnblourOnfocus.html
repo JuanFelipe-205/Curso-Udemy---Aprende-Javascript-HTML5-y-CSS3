@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+    <meta charset='utf-8'>
+    <meta name='viewport' content='width=device-width, initial-scale=1'>
+    <title>Eventos | Onblour Onfocus</title>
+    <link rel='stylesheet' href='main.css'>
+    <script>
+        var campo1, campo2;
+        window.onload = function(){
+            campo1 = document.getElementById("campo1");
+            campo2 = document.getElementById("campo2");
+
+            // Lisensers
+            campo1.onfocus = function(){
+                enciende(this);
+            }
+
+            campo1.onblur = function(){
+                apaga(this);
+            }
+        }
+
+        function enciende(campo) {
+            campo.setAttribute("class", "encendido");
+        }
+
+        function apaga(campo) {
+            campo.setAttribute("class", "apagado");
+        }
+    </script>
+    <style>
+        .encendido{background-color: #ff9;}
+        .apagado{background-color: #fff;}
+    </style>
+</head>
+<body>
+    <p>
+        <label for = "campo1"> Campo 1</label>
+        <input type="text",  name="campo1" id="campo1">
+    </p>
+    <p>
+        <label for = "campo2"> Campo 2</label>
+        <input type="text",  name="campo2" id="campo2">
+    </p>
+</body>
+</html>

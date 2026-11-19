@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+    <meta charset='utf-8'>
+    <meta name='viewport' content='width=device-width, initial-scale=1'>
+    <title>Eventos | Burbujeo</title>
+    <link rel='stylesheet' href='main.css'>
+    <script>
+        window.onload = function() {
+            document.getElementById("caja1").addEventListener("click", 
+                function(event){
+                    console.log("Clic sobre la caja 1");
+                    event.stopPropagation();
+                }
+            );
+
+            document.getElementById("caja2").addEventListener("click", 
+                function(event){
+                    console.log("Clic sobre la caja 2");
+                    event.stopPropagation();
+                }
+            );
+            
+            document.getElementById("caja3").addEventListener("click", 
+                function(event){
+                    console.log("Clic sobre la caja 3");
+                    event.stopPropagation();
+                }
+            );
+        }
+    </script>
+    <style>
+        #caja1{
+            width: 400px;
+            height: 400px;
+            background: yellow;
+        }
+        #caja2{
+            width: 300px;
+            height: 300px;
+            background: orange;
+        }
+        #caja3{
+            width: 200px;
+            height: 200px;
+            background: red;
+        }
+    </style>
+</head>
+<body>
+    <div id="caja1">
+        <p>Caja 1</p>
+        <div id="caja2">
+            <p>Caja 2</p>
+            <div id="caja3">
+                <p>Caja 3</p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

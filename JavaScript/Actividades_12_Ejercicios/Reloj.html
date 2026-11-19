@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+    <meta charset='utf-8'>
+    <meta name='viewport' content='width=device-width, initial-scale=1'>
+    <title>Reloj en JavaScript</title>
+    <link rel='stylesheet' href='main.css'>
+</head>
+    <script>
+        let idReloj = null;
+        let bandera = false;
+
+        window.onload = function() {
+            desplegarFecha();
+            desplegarHora();
+           
+            document.getElementById("boton").addEventListener("click", activarReloj, false);
+        }
+
+        const desplegarFecha = () => {
+            const hoy = new Date();
+            let fecha = String(hoy.getDate()) + "/";
+            fecha += String(hoy.getMonth() + 1) + "/";
+            fecha += String(hoy.getFullYear());
+            document.getElementById("fecha").innerHTML = `Hoy es ${fecha}`;
+        }
+
+        const desplegarHora = () => {
+            if(bandera) {
+                const hoy = new Date();
+                const h = ceros(hoy.getHours());
+                const m = ceros(hoy.getMinutes());
+                const s = ceros(hoy.getSeconds());
+                const hora = `${h}:${m}:${s}`;
+                document.getElementById("hora").innerHTML = `y son las ${hora}`;
+            }
+        }
+
+        const ceros = (numero) => (numero<10) ? "0"+numero : String(numero);
+        
+
+        const activarReloj = (e) => {
+            bandera = !bandera;
+
+            if(bandera){
+                desplegarHora();
+                idReloj = setInterval(desplegarHora, 10);
+                document.getElementById("boton").innerHTML = "Desactivar"; 
+
+            }else{
+                if(idReloj !== null){
+                    clearInterval(idReloj);
+                    document.getElementById("boton").innerHTML = "Activar";
+                    document.getElementById("hora").innerHTML = "";
+                }
+            }
+
+        }
+    </script>
+    <style>
+        body{
+            text-align:  center;
+        }
+
+        #reloj{
+            font-size: 3em;
+        }
+
+        button{
+            font-size: 1em;
+            margin: 0.5em;
+            padding: 0.5em;
+        }
+    </style>
+<body>
+    <div id="reloj">
+        <span id="fecha"></span>
+        <span id="hora"></span>
+    </div>
+    <button id="boton">Activar</button>
+</body>
+</html>

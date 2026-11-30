@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+    <meta charset='utf-8'>
+    <meta name='viewport' content='width=device-width, initial-scale=1'>
+    <title>Funciones Anonimas</title>
+    <link rel='stylesheet' href='main.css'>
+    <script>
+        var frutas = ["Banano", "Pera", "Papaya", "Manzana"];
+
+        frutas.forEach(
+            function(fruta, index) {
+                console.log("#" + index + " - " + fruta);
+                if(this == fruta){
+                    console.log("Mi fruta favorita es: " + fruta);
+                }
+            }, "Manzana"
+        )
+
+    </script>
+</head>
+<body>
+    
+</body>
+</html>

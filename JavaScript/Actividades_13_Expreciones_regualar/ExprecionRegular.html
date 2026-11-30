@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+    <meta charset='utf-8'>
+    <meta name='viewport' content='width=device-width, initial-scale=1'>
+    <title>Expreciones regulares</title>
+    <script>
+
+        console.log("Ejercicio 1: ");
+        var re = /e/g;
+        console.log(re.exec("Murcielago"));
+        console.log(re.lastIndex);
+
+
+        console.log("Ejercicio 2: ");
+        var re2 = /Hola/;
+        console.log(re2.test("Hola mundo"));
+        console.log(re2.lastIndex);
+
+
+        console.log("Ejercicio 3: ");
+        var str = "BUENOS dias mi nombre es Juan Felipe";
+        console.log(str.match(/u/));
+        console.log(str.match(/u/g));
+        console.log(str.match(/u/gi));
+
+
+        console.log("Ejercicio 4: ");
+        var re3 = str.search(/u/gi);
+        console.log(re3);
+
+
+        console.log("Ejercicio 5: ");
+        var str2 = "Buenas tardes compañeros";
+        var re3 = str2.replace(/tardes/gi, "noches");
+        console.log(re3);
+
+
+        console.log("Ejercicio 5: ");
+        var str2 = "Buenas tardes compañeros";
+        var re3 = str2.replace(/tardes/gi, "noches");
+        console.log(re3);
+
+
+        console.log("Ejercicio 6: ");
+        var str3 = "Mi nombre es Juan Felipe y tengo 20 años";
+        var res = new RegExp("//w+//s", "g");
+        console.log(res);
+
+        str3 = "Tango es un gato muy lindo y kira es una gata hermosa";
+        res = str3.replace(/es/g, "ES");
+        console.log(res);
+
+        res = str3.replace(/tango|kira/gi, function(x){
+            return x.toUpperCase();
+        });
+        console.log(res);
+        
+        
+    </script>
+</head>
+<body>
+    
+</body>
+</html>

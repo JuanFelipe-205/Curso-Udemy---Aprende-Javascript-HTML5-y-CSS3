@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+    <meta charset='utf-8'>
+    <meta name='viewport' content='width=device-width, initial-scale=1'>
+    <title>Funciones callback</title>
+    <link rel='stylesheet' href='main.css'>
+    <script>
+        function procesoNombre(callback) {
+            var nombre = prompt("Escribe tu nombre: ");
+            callback(nombre);
+        }
+
+        function saludar(nombre) {
+            window.alert("Buen dia " + nombre);
+        }
+
+        function despedir(nombre) {
+            window.alert("Hasta luego " + nombre);
+        }
+
+        procesoNombre(saludar);
+        procesoNombre(despedir);
+
+    </script>
+</head>
+<body>
+    
+</body>
+</html>

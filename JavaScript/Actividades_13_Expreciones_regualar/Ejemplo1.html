@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+    <meta charset='utf-8'>
+    <meta name='viewport' content='width=device-width, initial-scale=1'>
+    <title>Ejemplo 1</title>
+    <script>
+        var nombres = "Juan Vargas; Adriana Pedraza; Javier Vargas; Nidia Cortes";
+        var salida = ["Cadena original: " + nombres];
+
+        var re = /\s*;\s*/;
+        var nombres_array = nombres.split(re);
+
+        salida.push("Nombres seperados: " + nombres_array.join("; "));
+
+        var re = /(\w+)\s+(\w+)/;
+        var nombres_invertidos = new Array();
+
+        for (let i = 0; i < nombres_array.length; i++) {
+            var nombre_invertido = nombres_array[i].replace(re, "$2, $1");
+            nombres_invertidos.push(nombre_invertido);           
+        }
+
+        salida.push("Nombres invertidos: " + nombres_invertidos.join("; "));
+        console.log(salida);
+    </script>
+    
+</head>
+<body>
+    
+</body>
+</html>

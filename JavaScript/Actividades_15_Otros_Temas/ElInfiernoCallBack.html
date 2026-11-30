@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+    <meta charset='utf-8'>
+    <meta name='viewport' content='width=device-width, initial-scale=1'>
+    <title>Callback HELL !!!</title>
+    <link rel='stylesheet' href='main.css'>
+    <script>
+        // Varianbles
+        var animales = [
+            {id:1, animal:"Perro", nombre:"Zack"},
+            {id:2, animal:"Gato", nombre:"Tango"},
+            {id:3, animal:"Tortuga", nombre:"Soe"}
+        ]
+
+        var alimento = [
+            {id: 1, comida: "procesados"},
+            {id: 2, comida: "Pepas"},
+            {id: 3, comida: "N/A"}
+        ]
+
+        // Metodos
+        var getAnimal = function(id, Callback){
+            for (let i = 0; i < animales.length; i++) {
+                if(id == animales[i].id){
+                    Callback(null, animales[i]);
+                    return;
+                }
+            }
+            Callback("No existe el animal con el id "+ id);
+        }
+
+        var getComida = function(animal, Callback){
+            for (let i = 0; i < alimento.length; i++) {
+                if(animal.id == alimento[i].id){
+                    Callback(null, 
+                        {
+                            nombre : animal.nombre,
+                            alimento : alimento[i].comida,
+                            id : animal.id
+                        }
+                    );
+                    return;
+                }
+            }
+            Callback("No existe un alimento para el animal "+ id);
+        }
+
+        // Ejecuciones
+        getAnimal(2, 
+            function(err, animal) {
+                if(err != null){
+                    return console.log(err);
+                } else {
+                    var nombre = animal.animal + " " + animal.nombre;
+                    console.log("El animal " + nombre + " si existe");
+
+                    getComida (animal, 
+                        function(err, respuesta){
+                            if(err != null){
+                                return console.log(err);
+                            }else{
+                                console.log("El alimento que come " +nombre+ " son " + respuesta.alimento);
+                            }
+                        }
+                    )
+                }
+            }
+        );
+
+
+    </script>
+</head>
+<body>
+    
+</body>
+</html>

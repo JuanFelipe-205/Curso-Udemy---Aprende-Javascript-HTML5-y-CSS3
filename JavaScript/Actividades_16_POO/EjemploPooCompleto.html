@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+    <meta charset='utf-8'>
+    <meta name='viewport' content='width=device-width, initial-scale=1'>
+    <title>Ejemplo completo de POO</title>
+    <link rel='stylesheet' href='main.css'>
+    <script>
+        
+        console.log("Objetivo desarrollar un html que integre lo basico del POO");
+        console.log("1. Integrar clases y metodos");
+        console.log("2. Implementra GET y SET");
+        console.log("3. Realizar metodos estaticos");
+        console.log("4. Implementra herencia");
+        
+
+        class Linea{
+            constructor(longitud=0){
+                this._longitud = longitud;
+            }
+
+            get getLongitud(){
+                return this._longitud;
+            }
+
+            set setLongitud(value){
+                this._longitud = value;
+            }
+        }
+
+        class Cuadrado extends Linea {
+            constructor(longitud){
+                super(longitud);
+            }
+
+            area(longitud){
+                return longitud * longitud;
+            }
+
+            static descripcion(){
+                return "Con la longitud de lienas se puede generar un cuarado con un area de: ";
+            }
+        }
+
+        var linea = new Linea(1);
+        console.log(linea.getLongitud);
+
+        linea.setLongitud = 2;
+        console.log(linea.getLongitud);
+
+        var cuadrado = new Cuadrado();
+        var areaCudrado = cuadrado.area(linea.getLongitud);
+
+        console.log(Cuadrado.descripcion() + " " + areaCudrado);
+
+    </script>
+</head>
+<body>
+    
+</body>
+</html>

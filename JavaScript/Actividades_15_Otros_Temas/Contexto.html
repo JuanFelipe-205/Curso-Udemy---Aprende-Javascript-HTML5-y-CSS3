@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+    <meta charset='utf-8'>
+    <meta name='viewport' content='width=device-width, initial-scale=1'>
+    <title>Contexto</title>
+    <link rel='stylesheet' href='main.css'>
+    <script>
+        
+        var x = 1;
+
+        function funcion1(){
+            var x = 10;
+            funcion2();
+        }
+
+        function funcion2(){
+            console.log(x);
+        }
+
+        funcion1()
+
+    </script>
+</head>
+<body>
+    
+</body>
+</html>

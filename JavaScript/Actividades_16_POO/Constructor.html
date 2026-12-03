@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+    <meta charset='utf-8'>
+    <meta name='viewport' content='width=device-width, initial-scale=1'>
+    <title>JavScript Constructor</title>
+    <link rel='stylesheet' href='main.css'>
+    <script>
+        class Gato {
+            constructor(pelo="negro", nombre = "tango"){
+                this.pelo = pelo;
+                this.nombre = nombre;
+            }
+
+            toString(){
+                return this.nombre + " tiene el pelo de color " + this.pelo;
+            }
+        }
+        
+        class Gata {
+            constructor(args={}){
+                ({pelo: this.pelo="rubia", nombre: this.nombre="Kira"}=args);
+            }
+
+            toString(){
+                return this.nombre + " tiene el pelo de color " + this.pelo;
+            }
+        }
+
+        let tango = new Gato();
+        let kira = new Gata();
+
+        console.log(tango.toString());
+        console.log(kira.toString());
+
+    </script>
+</head>
+<body>
+    
+</body>
+</html>

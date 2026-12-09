@@ -1,0 +1,101 @@
+*{
+    margin: 0;
+    padding: 0;
+}
+html, body{
+    background-color: #dcebdd;
+}
+header, footer, article, nav{
+    display: block;
+}
+
+/*Estilos*/
+body{
+    margin: 0 auto;
+    width: 960px;
+    background: #ffc;
+}
+header{
+    height: 120px;
+    background: #cff;
+}
+section{
+    height: 460px;
+    background-color: #789AA1;
+}
+article{
+    width: 600px;
+    float: left;
+}
+aside{
+    width: 360px;
+    float: right;
+}
+footer{
+    height: 60px;
+    background: #304345;
+}
+p{
+    padding-top: 1.5em;
+    padding-left: 1em;
+    padding-right: 1em;
+    font-size: 1em;
+}
+ul, li{
+    display: inline;
+}
+a{
+    text-decoration-style: none;
+    text-align: center;
+    color: #ad9a27;
+}
+nav{
+    font-size: 0.7em;
+    color: #ad9a27;
+    text-align: center;
+    padding-top: 0.5em;
+}
+
+/*Estilos*/
+hgroup{
+    text-align: center;
+    color: #ad9a27;
+}
+h1{
+    padding: 5px;
+}
+h3{
+    clear: both;
+    text-align: center;
+    color: #ad9a27;
+    font-size: 0.8em;
+    padding-top: 1em;
+}
+
+/*Clases*/
+.izq{
+    width: 130px;
+    float: right;
+    margin-right: 1em;
+    margin-left: 1em;
+}
+.der{
+    width: 130px;
+    float: left;
+    margin-right: 1em;
+}
+.mensaje1{
+    height: 180px;
+    margin-left: 1em;
+    margin-right: 1em;
+}
+.mensaje2{
+    height: 180px;
+    margin-left: 1em;
+    margin-right: 1em;
+}
+.gatosIzq{
+    margin-bottom: 1em;
+    margin-top: 1em;
+    width: 320px;
+}
